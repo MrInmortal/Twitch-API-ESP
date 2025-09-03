@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nightbot AI API</title>
+        <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    </head>
+<body>
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row">
+            <div class="col-12">
+                <div class="text-center mb-4">
+                    <h1 class="display-4">
+                        <i class="fab fa-twitch text-primary"></i>
+                        Nightbot AI API
+                    </h1>
+                    <p class="lead">Respuestas inteligentes para tu chat de Twitch</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interfaz de Prueba API -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-robot"></i>
+                            Pruebe el Asistente de IA
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="questionForm">
+                            <div class="mb-3">
+                                <label for="question" class="form-label">Pregunta cualquier cosa:</label>
+                                <div class="input-group">
+                                    <input type="text" 
+                                           class="form-control" 
+                                           id="question" 
+                                           placeholder="Type your question here..."
+                                           required>
+                                    <button class="btn btn-primary" type="submit">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Preguntar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Area de Respuesta -->
+                        <div id="responseArea" class="d-none">
+                            <div class="alert alert-info" role="alert">
+                                <strong>Respuesta de IA:</strong>
+                                <div id="responseText" class="mt-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Indicador de carga -->
+                        <div id="loadingIndicator" class="d-none text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <div class="mt-2">Obteniendo una respuesta de IA...</div>
+                        </div>
+
+                        <!-- Area de Error -->
+                        <div id="errorArea" class="d-none">
+                            <div class="alert alert-danger" role="alert">
+                                <strong>Error:</strong>
+                                <div id="errorText" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentación de la API -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-book"></i>
+                            Documentación de la API
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>Para la integración de Nightbot:</h6>
+                        <p>Utilice esta URL en su comando personalizado de Nightbot:</p>
+                        <div class="bg-dark p-3 rounded mb-3">
+                            <code class="text-light">
+                                $(urlfetch https://your-repl-url.replit.dev/api/ask?question=$(querystring))
+                            </code>
+                        </div>
+
+                        <h6>API Endpoints:</h6>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Método</th>
+                                        <th>Parametros</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/api/ask</code></td>
+                                        <td>GET/POST</td>
+                                        <td><code>question</code></td>
+                                        <td>Haz una pregunta y obtén una respuesta de IA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/health</code></td>
+                                        <td>GET</td>
+                                        <td>None</td>
+                                        <td>Comprobar el estado de la API</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h6>Variables de entorno requeridas:</h6>
+                        <ul>
+                            <li><code>OPENAI_API_KEY</code> - Su clave API de OpenAI (principal)</li>
+                            <li><code>GEMINI_API_KEY</code> - Su clave API de Google Gemini (respaldo)</li>
+                            <li><code>SESSION_SECRET</code> - Secreto de sesión de Flask</li>
+                        </ul>
+
+                        <div class="alert alert-warning" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Nota:</strong> La API incluye limitación de velocidad (10 solicitudes por minuto por IP) para evitar abusos en el chat de Twitch.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejemplos -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-lightbulb"></i>
+                            Preguntas de ejemplo
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Conocimiento general:</h6>
+                                <ul class="list-unstyled">
+                                    <li><button class="btn btn-link p-0 example-question">¿Cuál es la capital de Francia?</button></li>
+                                    <li><button class="btn btn-link p-0 example-question">¿Cómo funciona la fotosíntesis?</button></li>
+                                    <li><button class="btn btn-link p-0 example-question">¿Cómo está el tiempo hoy?</button></li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Juegos y tecnología:</h6>
+                                <ul class="list-unstyled">
+                                    <li><button class="btn btn-link p-0 example-question">¿Cuál es el mejor lenguaje de programación para aprender?</button></li>
+                                    <li><button class="btn btn-link p-0 example-question">¿Cómo mejorar en los juegos?</button></li>
+                                    <li><button class="btn btn-link p-0 example-question">¿Qué es el aprendizaje automático?</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="container mt-5 mb-4">
+        <div class="text-center text-muted">
+            <small>
+                <i class="fas fa-heart text-danger"></i>
+                Creado para streamers de Twitch y sus comunidades - MrInmortal434
+            </small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
